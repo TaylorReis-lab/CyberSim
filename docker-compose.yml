@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # Servidor alvo (TARGET)
+  target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ddos_target
+    networks:
+      testnet:
+        ipv4_address: 172.20.0.10
+    ports:
+      - "8080:80"
+      - "8443:443"
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./logs:/var/log/nginx
+      - ./target-html:/usr/share/nginx/html
+    restart: unless-stopped
+
+  # Container atacante com BoNeSi
+  attacker:
+    build:
+      context: .
+      dockerfile: Dockerfile.attacker
+    container_name: ddos_attacker
+    networks:
+      testnet:
+        ipv4_address: 172.20.0.20
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    privileged: true
+    depends_on:
+      - target
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./attack-logs:/var/log/attacks
+
+  # Dashboard de monitoramento
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: ddos_dashboard
+    networks:
+      testnet:
+        ipv4_address: 172.20.0.30
+    ports:
+      - "3000:80"
+    depends_on:
+      - target
+    restart: unless-stopped
+
+networks:
+  testnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

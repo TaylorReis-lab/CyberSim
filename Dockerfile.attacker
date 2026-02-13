@@ -1,0 +1,43 @@
+# Dockerfile para o container atacante (usando BoNeSi)
+FROM ubuntu:22.04
+
+# Evitar prompts interativos
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Instalar dependências necessárias
+RUN apt-get update && apt-get install -y \
+    git \
+    build-essential \
+    libpcap-dev \
+    cmake \
+    iptables \
+    iproute2 \
+    net-tools \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# Clonar e compilar BoNeSi
+WORKDIR /opt
+RUN git clone https://github.com/Markus-Go/bonesi.git
+WORKDIR /opt/bonesi
+RUN cmake . && make
+
+# Criar arquivo de IPs de bots simulados
+RUN echo "10.0.1.10" > /opt/bonesi/bots.txt && \
+    echo "10.0.1.11" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.12" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.13" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.14" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.15" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.16" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.17" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.18" >> /opt/bonesi/bots.txt && \
+    echo "10.0.1.19" >> /opt/bonesi/bots.txt
+
+# Script de ataque
+COPY attack.sh /opt/attack.sh
+RUN chmod +x /opt/attack.sh
+
+WORKDIR /opt/bonesi
+
+CMD ["/bin/bash"]

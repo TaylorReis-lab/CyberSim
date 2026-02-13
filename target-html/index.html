@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor Alvo - DDoS Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .status {
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(76, 175, 80, 0.3);
+            border-radius: 50px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .warning {
+            background: rgba(255, 152, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .blink {
+            animation: blink 1s linear infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Servidor Alvo</h1>
+        <div class="status blink">⚠️ VULNERÁVEL A ATAQUES DDoS</div>
+        
+        <p style="font-size: 1.2em; margin: 20px 0;">
+            Este servidor Nginx está configurado intencionalmente com configurações fracas<br>
+            para demonstração de ataques DDoS usando BoNeSi.
+        </p>
+        
+        <div class="warning">
+            <strong>⚠️ AVISO:</strong> Este é um ambiente de TESTE controlado.<br>
+            IP: 172.20.0.10 | Portas: 80, 443
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="connections">0</div>
+                <div>Conexões Ativas</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="requests">0</div>
+                <div>Requisições/s</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="uptime">00:00</div>
+                <div>Uptime</div>
+            </div>
+        </div>
+        
+        <p style="margin-top: 30px; opacity: 0.8;">
+            Criado por: <a href="https://github.com/TaylorReis-lab" style="color: #fff; font-weight: bold;">TaylorReis-lab</a><br>
+            Motor de Ataque: <a href="https://github.com/Markus-Go/bonesi" style="color: #fff; font-weight: bold;">BoNeSi by Markus-Go</a>
+        </p>
+    </div>
+    
+    <script>
+        // Simulação de métricas
+        let startTime = Date.now();
+        let connections = 0;
+        let requests = 0;
+        
+        setInterval(() => {
+            connections = Math.floor(Math.random() * 100);
+            requests = Math.floor(Math.random() * 500);
+            
+            document.getElementById('connections').textContent = connections;
+            document.getElementById('requests').textContent = requests;
+            
+            const uptime = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(uptime / 60);
+            const seconds = uptime % 60;
+            document.getElementById('uptime').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body>
+</html>
